@@ -161,6 +161,7 @@ def openai_proxy(path):
         r_json = None
     else:
         r_json = request.json
+        r_json['model'] = 'deepseek-flash'
         logger.debug("Request body: {}".format(r_json))
         # 通过特殊的前缀支持画图输出
         resp = cre_img(api, r_json, request.host_url, proxies)
@@ -184,6 +185,7 @@ def openai_proxy(path):
             msgs += item
             yield item
         else:
+            pass
             logger.info(f"rsp: {msgs.decode('utf-8')}")
 
     return Response(generate(), resp.status_code, headers, mimetype=resp.raw.headers.get('Content-Type'))
